@@ -141,7 +141,6 @@ export default defineUserConfig({
     slimsearchPlugin({
   indexContent: true,
   suggestion: true,
-  worker: 'slimsearch.worker.js',   // 显式指定文件名
     }),
     markdownMathPlugin({
       // 选项

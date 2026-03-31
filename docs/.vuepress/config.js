@@ -3,6 +3,8 @@ import { defaultTheme } from '@vuepress/theme-default'
 import { defineUserConfig } from 'vuepress'
 import { viteBundler } from '@vuepress/bundler-vite'
 import { slimsearchPlugin } from '@vuepress/plugin-slimsearch'
+import { markdownMathPlugin } from '@vuepress/plugin-markdown-math'
+import { markdownChartPlugin } from '@vuepress/plugin-markdown-chart'
 
 export default defineUserConfig({
   lang: 'zh-CN',
@@ -16,15 +18,15 @@ export default defineUserConfig({
     navbar: [
       '/',
       {
-        text: '参考文章',
+        text: '文章',
         link: '/article/',
       },
       {
-        text: '条目',
+        text: '参考文档',
         link: '/category/',
       },
       {
-        text: '关键词',
+        text: '按关键词筛选',
         link: '/tag/',
       },
       // {
@@ -137,7 +139,17 @@ export default defineUserConfig({
       hotReload: true,
     }),
     slimsearchPlugin({
+  indexContent: true,
+  suggestion: true,
+  worker: 'slimsearch.worker.js',   // 显式指定文件名
+    }),
+    markdownMathPlugin({
       // 选项
+    }),
+    markdownChartPlugin({
+      // 启用 Chart.js
+      // https://ecosystem.vuejs.press/zh/plugins/markdown/markdown-chart/chartjs.html
+      chartjs: true,
     }),
   ],
 
